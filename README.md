@@ -7,7 +7,7 @@
 **Small device. Big care.**
 An emergency-assistance wearable concept built on the ESP32-C3: one-tap SOS, fall detection, heart-rate monitoring and Telegram alerts carrying the paired phone's GPS location.
 
-[Live demo](#deployment) · [3D Studio](#3d-studio) · [Architecture](#architecture) · [API](#api-reference) · [Setup](#getting-started)
+[**Live site**](https://kitwrap-fixed-server.vercel.app) · [3D Studio](#3d-studio) · [Architecture](#architecture) · [API](#api-reference) · [Setup](#getting-started)
 
 <img src="public/assets/img/pendant-black.webp" width="46%" alt="KITWRAP Pendant render"> <img src="public/assets/img/wristband.webp" width="46%" alt="KITWRAP Wristband render">
 
@@ -274,6 +274,8 @@ npm run check:secrets  # credential scan
 The tests mock Telegram and Supabase, so they need no credentials. End-to-end verification against the real services is described in [docs/deployment.md](docs/deployment.md#verify).
 
 ## Deployment
+
+Production: **https://kitwrap-fixed-server.vercel.app**
 
 The app deploys to **Vercel** with zero extra configuration beyond [`vercel.json`](vercel.json):
 
