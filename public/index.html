@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KITWRAP — Small device. Big care.</title>
+<meta name="description" content="KITWRAP is an ESP32-C3 emergency-assistance wearable concept: one-tap SOS, fall detection, heart-rate monitoring and Telegram alerts with GPS from the paired phone.">
+<meta name="theme-color" content="#07090d">
+<meta property="og:title" content="KITWRAP — Small device. Big care.">
+<meta property="og:description" content="Emergency-assistance wearable concept built on the ESP32-C3: SOS, fall detection, heart rate and Telegram alerts.">
+<meta property="og:image" content="/assets/img/pendant-black.webp">
+<meta property="og:type" content="website">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" as="image" href="/assets/img/pendant-black.webp">
+<link rel="stylesheet" href="/css/site.css">
+<style>
+section{padding:clamp(64px,9vw,112px) 0}
+.sec-head{max-width:720px;margin-bottom:clamp(28px,4vw,48px)}
+.sec-head h2{font-size:clamp(30px,4.4vw,48px);margin-top:10px}
+.sec-head p{color:var(--muted);font-size:clamp(16px,1.6vw,18px);margin-top:14px}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:clamp(40px,7vw,88px) 0 clamp(48px,6vw,72px);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto;height:120%;background:radial-gradient(50% 45% at 70% 40%,rgba(76,141,255,.16),transparent 70%),radial-gradient(40% 40% at 20% 10%,rgba(127,176,255,.06),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(42px,7vw,84px);letter-spacing:-.055em;line-height:.98;margin:16px 0 20px}
+.hero h1 span{color:var(--muted)}
+.lead{font-size:clamp(17px,1.8vw,20px);color:var(--ink-2);max-width:560px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero-art{position:relative;aspect-ratio:1/1;max-width:620px;justify-self:center;width:100%}
+.hero-art img{position:absolute;object-fit:contain}
+.hero-art .a{inset:-4% 8% 18% -6%;width:96%;height:86%;transform:scale(1.45)}
+.hero-art .b{width:62%;height:62%;right:-6%;bottom:-4%;transform:scale(1.35)}
+.hero-meta{display:flex;gap:28px;flex-wrap:wrap;margin-top:36px;color:var(--muted);font-size:14px}
+.hero-meta b{display:block;color:var(--ink);font-size:20px;letter-spacing:-.03em}
+/* features */
+.features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.feature{padding:26px}
+.feature .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(76,141,255,.12);color:var(--accent-2);margin-bottom:18px}
+.feature .ic svg{width:22px;height:22px}
+.feature h3{font-size:18px;margin-bottom:8px}
+.feature p{color:var(--muted);font-size:15px;margin:0}
+/* products */
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.product{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.product .img{aspect-ratio:16/11;background:radial-gradient(70% 70% at 50% 45%,#1b2232,#0b0e14 75%);display:grid;place-items:center;overflow:hidden}
+.product .img img{width:100%;height:100%;object-fit:cover}
+.product .body{padding:24px 26px 28px}
+.product h3{font-size:24px}
+.product p{color:var(--muted);margin:8px 0 18px}
+.spec{width:100%;border-collapse:collapse;font-size:14px}
+.spec th,.spec td{text-align:left;padding:10px 0;border-top:1px solid var(--line);vertical-align:top}
+.spec th{color:var(--muted);font-weight:550;width:42%;padding-right:12px}
+/* inside */
+.inside{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.inside .img{border-radius:var(--radius-lg);background:radial-gradient(70% 60% at 50% 45%,#1b2232,#07090d 75%);border:1px solid var(--line);aspect-ratio:4/3;overflow:hidden}
+.inside .img img{width:100%;height:100%;object-fit:cover;transform:scale(1.25)}
+.parts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.parts li{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.parts .n{grid-row:span 2;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font:600 12px var(--mono);background:var(--surface-3);color:var(--accent-2)}
+.parts b{font-size:15px}.parts span{color:var(--muted);font-size:14px}
+/* architecture */
+.arch{padding:clamp(16px,3vw,32px)}
+.arch svg{width:100%;height:auto}
+.arch-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.arch-steps div{font-size:14px;color:var(--muted)}
+.arch-steps b{display:block;color:var(--ink);margin-bottom:4px}
+/* compatibility */
+.compat-table{width:100%;border-collapse:collapse;font-size:15px}
+.compat-table th,.compat-table td{padding:14px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.compat-table th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.yes{color:var(--ok);font-weight:650}.no{color:#fca5a5;font-weight:650}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+/* colours */
+.colors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.color{text-align:center;padding:18px 18px 22px}
+.color img{aspect-ratio:1/1;object-fit:cover;width:100%;transform:scale(1.35)}
+.color .imgw{overflow:hidden;border-radius:14px;background:radial-gradient(60% 60% at 50% 50%,#1b2232,#0b0e14 80%)}
+.color b{display:block;margin-top:14px}
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.contact .card{padding:clamp(20px,3vw,32px)}
+.hp{position:absolute!important;left:-10000px;width:1px;height:1px;overflow:hidden}
+.counter{font-size:12px;color:var(--faint);text-align:right}
+.disclaimer{font-size:13px;color:var(--muted);border-left:2px solid var(--line-2);padding-left:14px;margin-top:24px}
+@media (max-width:1024px){
+  .features{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .arch-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:860px){
+  .hero .wrap,.inside,.contact{grid-template-columns:1fr}
+  .hero-art{max-width:480px;order:-1}
+  .products{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .features,.arch-steps{grid-template-columns:1fr}
+  .colors{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .color{padding:8px 8px 12px}.color b{font-size:13px}
+  .cta .btn{flex:1 1 100%}
+  .compat-table{font-size:14px}.compat-table th,.compat-table td{padding:12px 8px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="KITWRAP home">
+      <svg viewBox="0 0 128 128" aria-hidden="true"><path d="M64 14 102 28v29c0 26-16 46-38 57C42 103 26 83 26 57V28Z" fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/><path d="M64 82 46 64.8a11.5 11.5 0 0 1 16.2-16.3L64 50.3l1.8-1.8A11.5 11.5 0 0 1 82 64.8Z" fill="none" stroke="#4c8dff" stroke-width="7" stroke-linejoin="round"/></svg>
+      KITWRAP
+    </a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#products">Products</a>
+      <a href="#architecture">How it works</a>
+      <a href="/demo">3D Studio</a>
+      <a href="#contact">Contact</a>
+      <a class="btn btn-sm btn-primary" href="/app">Dashboard</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">ESP32-C3 · Bluetooth LE · Telegram</span>
+        <h1>Small device.<br><span>Big care.</span></h1>
+        <p class="lead">KITWRAP is a wearable emergency-assistance concept. One press of the SOS key, or a detected fall, alerts your trusted contacts on Telegram with your phone’s live location.</p>
+        <div class="cta">
+          <a class="btn btn-light btn-lg" href="/demo">Explore in 3D</a>
+          <a class="btn btn-lg" href="/app">Open dashboard</a>
+        </div>
+        <div class="hero-meta">
+          <div><b>2</b>form factors</div>
+          <div><b>30 s</b>cancel window</div>
+          <div><b>≤ 5</b>emergency contacts</div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <img class="a" src="/assets/img/pendant-black.webp" alt="" width="2048" height="1410" fetchpriority="high">
+        <img class="b" src="/assets/img/wristband.webp" alt="" width="2048" height="1410" loading="lazy">
+      </div>
+    </div>
+  </div>
+
+  <section id="features" aria-labelledby="fTitle">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">Features</span><h2 id="fTitle">Help that reaches people, not just a phone.</h2><p>The wearable senses, the phone connects, and a small server delivers. Each part does what it is good at.</p></div>
+      <div class="features">
+        <article class="card feature"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19Z"/><path d="M12 10v4M12 17.5v.01"/></svg></div><h3>One-tap SOS</h3><p>Double-press the side key. Contacts get an urgent Telegram alert with a map link.</p></article>
+        <article class="card feature"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="2"/><path d="m7 21 3-6 3 2v4M6 12l3-3 4 1 3 3M13 10l-2 5"/></svg></div><h3>Fall detection</h3><p>The MPU6050 IMU flags an impact above 2.5 g followed by stillness. A 30-second countdown lets you cancel false alarms.</p></article>
+        <article class="card feature"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20 4 12a5 5 0 0 1 8-6 5 5 0 0 1 8 6Z"/><path d="M3 12h4l2-3 3 6 2-3h7"/></svg></div><h3>Heart-rate watch</h3><p>Wristband only. The MAX30102 measures periodically, and sustained abnormal or irregular readings trigger an alert.</p></article>
+        <article class="card feature"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg></div><h3>GPS via phone</h3><p>No GPS chip on the body. The paired phone supplies the location, which keeps the device small.</p></article>
+        <article class="card feature"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 3-9.5 9.5M22 3l-6.5 18-3-8.5L4 9.5Z"/></svg></div><h3>Telegram alerts</h3><p>Free, instant and already on your family’s phones. Messages are formatted, timestamped and sent from the server.</p></article>
+        <article class="card feature"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h3>Private by design</h3><p>Supabase Auth with row-level security means each account only sees its own contacts and alerts. Secrets never reach the browser.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="products" aria-labelledby="pTitle" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">Two configurations</span><h2 id="pTitle">Wear it your way.</h2><p>Both share the same ESP32-C3 core, firmware and BLE protocol. The difference is where they sit on the body, and what that lets them sense.</p></div>
+      <div class="products">
+        <article class="card product">
+          <div class="img"><img src="/assets/img/pendant-front.webp" alt="KITWRAP Pendant in black with a domed glass face and side SOS key" loading="lazy" width="2048" height="1410"></div>
+          <div class="body">
+            <h3>KITWRAP Pendant</h3>
+            <p>Discreet, worn on a cord. Built for SOS and fall detection.</p>
+            <table class="spec">
+              <tr><th>Prototype envelope</th><td>Ø48 × 16.7 mm</td></tr>
+              <tr><th>Sensors</th><td>MPU6050 IMU (fall)</td></tr>
+              <tr><th>Inputs / outputs</th><td>SOS key, status LED, vibration motor</td></tr>
+              <tr><th>Heart rate</th><td>Not included (no skin contact)</td></tr>
+            </table>
+          </div>
+        </article>
+        <article class="card product">
+          <div class="img"><img src="/assets/img/wristband.webp" alt="KITWRAP Wristband with black glass top, side SOS key and silicone strap" loading="lazy" width="2048" height="1410"></div>
+          <div class="body">
+            <h3>KITWRAP Wristband</h3>
+            <p>Always in contact with skin, so it can also watch your pulse.</p>
+            <table class="spec">
+              <tr><th>Prototype envelope</th><td>48 × 36 × 18.2 mm</td></tr>
+              <tr><th>Sensors</th><td>MPU6050 IMU + MAX30102 optical pulse</td></tr>
+              <tr><th>Inputs / outputs</th><td>SOS key, status LED, vibration motor</td></tr>
+              <tr><th>Heart rate</th><td>Periodic: 20 s measure / 40 s rest</td></tr>
+            </table>
+          </div>
+        </article>
+      </div>
+      <p class="muted" style="font-size:13px;margin-top:14px">Dimensions are the prototype CAD envelope, set by off-the-shelf modules. A custom PCB would allow a much thinner product.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="iTitle" style="padding-top:0">
+    <div class="wrap inside">
+      <div class="img"><img src="/assets/img/wristband-exploded.webp" alt="Exploded view of the wristband: lid, ESP32-C3, TP4056 charger, Li-Po cell, vibration motor, MPU6050 and MAX30102 above the base shell" loading="lazy" width="2048" height="1410"></div>
+      <div>
+        <span class="eyebrow">Inside</span>
+        <h2 id="iTitle" style="font-size:clamp(28px,4vw,42px);margin:10px 0 22px">A stack of proven modules.</h2>
+        <ol class="parts">
+          <li><span class="n">01</span><b>ESP32-C3 Super Mini</b><span>22.5 × 18 mm RISC-V MCU with Bluetooth LE.</span></li>
+          <li><span class="n">02</span><b>TP4056 USB-C charger</b><span>Single-cell charging with protection.</span></li>
+          <li><span class="n">03</span><b>Li-Po cell, 28 × 18 × 4 mm</b><span>3.7 V. Capacity depends on the cell fitted.</span></li>
+          <li><span class="n">04</span><b>MPU6050 + MAX30102</b><span>Motion for falls, plus optical pulse on the wristband.</span></li>
+          <li><span class="n">05</span><b>Coin motor + SOS key</b><span>Haptic countdown and a physical, tactile SOS.</span></li>
+        </ol>
+        <a class="btn" href="/demo" style="margin-top:20px">Inspect every part in 3D →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="architecture" aria-labelledby="aTitle" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">How it works</span><h2 id="aTitle">From a button press to a message.</h2></div>
+      <div class="card arch">
+        <svg viewBox="0 0 1000 260" role="img" aria-labelledby="archT archD">
+          <title id="archT">KITWRAP system architecture</title>
+          <desc id="archD">The wearable sends BLE packets to the phone web app. The phone adds GPS and calls the Vercel API over HTTPS. The API verifies the Supabase session, reads contacts with row-level security and sends messages through the Telegram Bot API to the emergency contacts.</desc>
+          <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#7fb0ff"/></marker></defs>
+          <g font-family="-apple-system,Segoe UI,Roboto,sans-serif" text-anchor="middle">
+            <g><rect x="10" y="70" width="170" height="110" rx="16" fill="#151a23" stroke="rgba(255,255,255,.14)"/><text x="95" y="112" fill="#f2f4f8" font-size="17" font-weight="650">Wearable</text><text x="95" y="136" fill="#8a93a3" font-size="13">ESP32-C3 · IMU</text><text x="95" y="156" fill="#8a93a3" font-size="13">MAX30102 · SOS</text></g>
+            <g><rect x="270" y="70" width="190" height="110" rx="16" fill="#151a23" stroke="rgba(255,255,255,.14)"/><text x="365" y="112" fill="#f2f4f8" font-size="17" font-weight="650">Phone web app</text><text x="365" y="136" fill="#8a93a3" font-size="13">Web Bluetooth · GPS</text><text x="365" y="156" fill="#8a93a3" font-size="13">30 s countdown</text></g>
+            <g><rect x="550" y="70" width="190" height="110" rx="16" fill="rgba(76,141,255,.12)" stroke="#4c8dff"/><text x="645" y="112" fill="#f2f4f8" font-size="17" font-weight="650">Vercel API</text><text x="645" y="136" fill="#9fb4d8" font-size="13">validate · rate-limit</text><text x="645" y="156" fill="#9fb4d8" font-size="13">secrets server-side</text></g>
+            <g><rect x="820" y="10" width="170" height="100" rx="16" fill="#151a23" stroke="rgba(255,255,255,.14)"/><text x="905" y="52" fill="#f2f4f8" font-size="17" font-weight="650">Supabase</text><text x="905" y="76" fill="#8a93a3" font-size="13">Auth · Postgres + RLS</text></g>
+            <g><rect x="820" y="150" width="170" height="100" rx="16" fill="#151a23" stroke="rgba(255,255,255,.14)"/><text x="905" y="192" fill="#f2f4f8" font-size="17" font-weight="650">Telegram</text><text x="905" y="216" fill="#8a93a3" font-size="13">Bot API → contacts</text></g>
+            <g stroke="#7fb0ff" stroke-width="2" fill="none" marker-end="url(#ar)"><path d="M182 125h84"/><path d="M462 125h84"/><path d="M742 105 816 68"/><path d="M742 145 816 190"/></g>
+            <g fill="#8a93a3" font-size="12"><text x="224" y="115">BLE</text><text x="504" y="115">HTTPS</text></g>
+          </g>
+        </svg>
+        <div class="arch-steps">
+          <div><b>1 · Sense</b>Firmware streams a 4-byte packet (bpm, event, irregular, active) over a BLE GATT notify.</div>
+          <div><b>2 · Confirm</b>The web app counts down 30 s with sound and vibration. “I’m okay” cancels it.</div>
+          <div><b>3 · Verify</b>The API checks the Supabase JWT, validates input and applies a per-user cooldown.</div>
+          <div><b>4 · Deliver</b>The Telegram Bot API sends the alert plus a location pin, and the result is stored in <span class="mono">alerts</span>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="compat" aria-labelledby="cTitle" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">Compatibility</span><h2 id="cTitle">Honest about Bluetooth.</h2><p>The website works everywhere. Only the direct wearable link depends on Web Bluetooth, which Apple’s WebKit doesn’t provide.</p></div>
+      <div class="card scroll-x" style="padding:8px 16px">
+        <table class="compat-table">
+          <thead><tr><th scope="col">Platform</th><th scope="col">Website &amp; alerts</th><th scope="col">Direct BLE to wearable</th></tr></thead>
+          <tbody>
+            <tr><td>Android · Chrome / Edge</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+            <tr><td>Windows, macOS, ChromeOS · Chrome / Edge</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+            <tr><td>iPhone &amp; iPad · any browser</td><td class="yes">Yes</td><td><span class="no">No</span> · <span class="muted">planned native iOS companion app (Core Bluetooth) using the same BLE service and API</span></td></tr>
+            <tr><td>Firefox · Safari on Mac</td><td class="yes">Yes</td><td class="no">No</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="colTitle" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">Finishes</span><h2 id="colTitle">Three colourways.</h2></div>
+      <div class="colors">
+        <figure class="card color" style="margin:0"><div class="imgw"><img src="/assets/img/pendant-front.webp" alt="Midnight Black pendant" loading="lazy" width="2048" height="1410"></div><b>Midnight Black</b></figure>
+        <figure class="card color" style="margin:0"><div class="imgw"><img src="/assets/img/pendant-white.webp" alt="Pearl White pendant" loading="lazy" width="2048" height="1410"></div><b>Pearl White</b></figure>
+        <figure class="card color" style="margin:0"><div class="imgw"><img src="/assets/img/pendant-pink.webp" alt="Blush Pink pendant" loading="lazy" width="2048" height="1410"></div><b>Blush Pink</b></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="ctTitle" style="padding-top:0">
+    <div class="wrap contact">
+      <div>
+        <span class="eyebrow">Contact</span>
+        <h2 id="ctTitle" style="font-size:clamp(30px,4.4vw,48px);margin:10px 0 16px">Talk to the team.</h2>
+        <p class="muted" style="font-size:17px">Questions, a demo request or feedback? Your message goes straight to the KITWRAP team’s Telegram.</p>
+        <p class="disclaimer">This form is for project enquiries only. <strong>In an emergency, call your local emergency number</strong> (Vietnam 115 · Australia 000).</p>
+      </div>
+      <div class="card">
+        <form id="contactForm" novalidate>
+          <div class="row">
+            <div class="field"><label for="cName">Name *</label><input class="input" id="cName" name="name" autocomplete="name" maxlength="80" required aria-describedby="eName"><span class="err" id="eName"></span></div>
+            <div class="field"><label for="cContact">Email, phone or @telegram</label><input class="input" id="cContact" name="contact" autocomplete="email" maxlength="120" aria-describedby="eContact"><span class="err" id="eContact"></span></div>
+          </div>
+          <div class="field"><label for="cTopic">Topic</label>
+            <select class="input" id="cTopic" name="topic">
+              <option value="general">General enquiry</option>
+              <option value="demo">Demo / presentation request</option>
+              <option value="collaboration">Collaboration</option>
+              <option value="feedback">Product feedback</option>
+              <option value="support">Technical support</option>
+            </select>
+          </div>
+          <div class="field"><label for="cMessage">Message *</label><textarea class="input" id="cMessage" name="message" maxlength="2000" required aria-describedby="eMessage cCount"></textarea><div style="display:flex;justify-content:space-between;gap:12px"><span class="err" id="eMessage"></span><span class="counter" id="cCount">0 / 2000</span></div></div>
+          <div class="hp" aria-hidden="true"><label for="cWebsite">Website</label><input id="cWebsite" name="website" tabindex="-1" autocomplete="off"></div>
+          <button class="btn btn-primary btn-lg btn-block" id="cSubmit" type="submit">Send message</button>
+          <div id="cStatus" class="notice" role="status" aria-live="polite" hidden style="margin-top:14px"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span data-year></span> KITWRAP · Engineering concept prototype, not a certified medical or emergency device.</span>
+    <nav aria-label="Footer"><a href="/demo">3D Studio</a><a href="/app">Dashboard</a><a href="https://github.com/106724238/KITWRAP_fixed" rel="noopener">GitHub</a></nav>
+  </div>
+</footer>
+<script src="/js/site.js"></script>
+<script src="/js/contact.js"></script>
+</body>
+</html>
