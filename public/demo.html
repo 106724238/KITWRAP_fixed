@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3D Studio · KITWRAP</title>
+<meta name="description" content="Interactive 3D model of the KITWRAP pendant and wristband: rotate, zoom, X-ray, explode and inspect the ESP32-C3 electronics.">
+<meta name="theme-color" content="#07090d">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/css/site.css">
+<style>
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+.studio{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 380px;min-height:0}
+#stage{position:relative;min-width:0;min-height:520px;height:calc(100dvh - 65px);overflow:hidden;background:radial-gradient(120% 90% at 50% 38%,#1a2030 0%,#0d1018 45%,#06070a 100%);touch-action:none}
+#stage:fullscreen{height:100vh}
+canvas#c{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+canvas#c:active{cursor:grabbing}
+#labels,#leader{position:absolute;inset:0;pointer-events:none}
+#leader{width:100%;height:100%;stroke:rgba(170,195,235,.55);stroke-width:1;fill:none}
+#leader circle{fill:#9ec1ff;stroke:none}
+.tag{position:absolute;left:0;top:0;pointer-events:auto;font:600 12px/1 var(--font);color:var(--ink);background:rgba(16,20,27,.82);border:1px solid var(--line-2);padding:8px 10px;border-radius:9px;white-space:nowrap;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.tag:hover,.tag.active{border-color:var(--accent);background:rgba(30,50,90,.85)}
+.dimtag{position:absolute;left:0;top:0;font:600 11px/1 var(--mono);color:#cfe0ff;background:rgba(10,14,22,.8);padding:5px 7px;border-radius:6px;border:1px solid rgba(160,190,240,.25)}
+#tip{position:absolute;left:0;top:0;pointer-events:none;font:600 12px var(--font);background:#f2f4f8;color:#0b0e14;padding:6px 9px;border-radius:8px;box-shadow:var(--shadow)}
+.toolbar{position:absolute;display:flex;gap:8px;flex-wrap:wrap;align-items:center;z-index:5}
+.tl{left:16px;top:16px}.tr{right:16px;top:16px;justify-content:flex-end}.bc{left:50%;bottom:18px;transform:translateX(-50%);flex-direction:column}.bl{left:16px;bottom:18px}
+.seg{display:inline-flex;padding:4px;gap:2px;background:rgba(12,15,21,.78);border:1px solid var(--line);border-radius:13px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.seg button{min-height:36px;min-width:36px;padding:7px 12px;border:0;border-radius:9px;background:transparent;color:var(--ink-2);font:600 13px var(--font);cursor:pointer;white-space:nowrap;touch-action:manipulation}
+.seg button:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+.seg button[aria-pressed="true"]{background:#f2f4f8;color:#0b0e14}
+.seg .sw{width:18px;height:18px;border-radius:50%;display:block;border:1px solid rgba(255,255,255,.35)}
+.seg button.swb{padding:7px 9px}
+.seg button.swb[aria-pressed="true"]{background:rgba(255,255,255,.14)}
+.seg button.swb[aria-pressed="true"] .sw{outline:2px solid #fff;outline-offset:2px}
+.colorname{font-size:12px;color:var(--muted);padding:0 6px 0 4px}
+.slider{display:flex;align-items:center;gap:10px;background:rgba(12,15,21,.78);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:12px;color:var(--muted)}
+.slider input{width:180px;accent-color:var(--accent)}
+.chip{font:600 12px var(--font);color:var(--ink-2);background:rgba(12,15,21,.7);border:1px solid var(--line);padding:8px 11px;border-radius:10px}
+.banner{position:absolute;left:50%;top:70px;transform:translate(-50%,-6px);padding:10px 18px;border-radius:99px;background:rgba(16,20,27,.9);border:1px solid var(--line-2);font-weight:650;font-size:14px;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap;z-index:6}
+.banner.on{opacity:1;transform:translate(-50%,0)}.banner.ok{color:#a7f3d0}.banner.bad{color:#fecaca}
+#loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:14px}
+#webglError{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center}
+.side{border-left:1px solid var(--line);background:var(--bg-2);overflow:auto;height:calc(100dvh - 65px);padding:20px;display:flex;flex-direction:column;gap:14px}
+.side h1{font-size:22px}
+.side .card{padding:18px}
+.side h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;font-weight:650}
+#partList{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+#partList button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;min-height:42px;padding:9px 12px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font:550 14px var(--font);cursor:pointer}
+#partList button:hover{color:var(--ink);border-color:var(--line-2)}
+#partList button[aria-pressed="true"]{border-color:var(--accent);color:var(--ink);background:rgba(76,141,255,.1)}
+#partList .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+#partList .note{font-size:12px;line-height:1.5;padding:6px 2px 0}
+#partCard{margin-top:12px}
+.metrics{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center}
+.big{font-size:44px;font-weight:650;letter-spacing:-.05em;line-height:1}
+.scen{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.scen .btn{min-height:46px}
+.scen .wide{grid-column:1/-1}
+.btn.on{background:rgba(52,211,153,.14);border-color:rgba(52,211,153,.4);color:#a7f3d0}
+#log{font:12px/1.7 var(--mono);color:var(--muted);max-height:160px;overflow:auto;white-space:pre-wrap;margin:0}
+.kbd{font:11px var(--mono);border:1px solid var(--line-2);border-radius:5px;padding:1px 5px;color:var(--ink-2)}
+@media (max-width:1100px){.studio{grid-template-columns:minmax(0,1fr) 330px}}
+@media (max-width:1320px) and (min-width:821px){.tr{left:16px;right:auto;top:64px;justify-content:flex-start}.bl{top:112px;bottom:auto}}
+@media (max-width:820px){
+  .studio{grid-template-columns:1fr}
+  #stage{height:62vh;height:62dvh;min-height:380px}
+  .side{height:auto;border-left:0;border-top:1px solid var(--line);padding:16px}
+  .tl{left:10px;top:10px}.tr{right:10px;top:auto;bottom:74px}.bc{bottom:12px;width:calc(100% - 20px)}.bl{display:none}
+  .bc .seg{width:100%;justify-content:space-between}.bc .seg button{flex:1;padding:7px 6px}
+  .slider input{width:140px}
+  .colorname{display:none}
+  .banner{top:60px;font-size:13px}
+}
+@media (max-width:420px){.tl{flex-direction:column;align-items:flex-start}.tr .seg button{padding:7px 8px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#side">Skip to controls</a>
+<header class="site-header">
+  <div class="wrap" style="width:calc(100% - 32px)">
+    <a class="brand" href="/" aria-label="KITWRAP home">
+      <svg viewBox="0 0 128 128" aria-hidden="true"><path d="M64 14 102 28v29c0 26-16 46-38 57C42 103 26 83 26 57V28Z" fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/><path d="M64 82 46 64.8a11.5 11.5 0 0 1 16.2-16.3L64 50.3l1.8-1.8A11.5 11.5 0 0 1 82 64.8Z" fill="none" stroke="#4c8dff" stroke-width="7" stroke-linejoin="round"/></svg>
+      KITWRAP
+    </a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/">Overview</a>
+      <a href="/demo" aria-current="page">3D Studio</a>
+      <a href="/app">Dashboard</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="studio">
+  <section id="stage" aria-label="Interactive 3D product model">
+    <canvas id="c" aria-label="3D model. Drag to rotate, scroll or pinch to zoom, right-drag to pan."></canvas>
+    <svg id="leader" aria-hidden="true"></svg>
+    <div id="labels"></div>
+    <div id="tip" hidden></div>
+    <div id="loading">Loading 3D model…</div>
+    <div id="webglError" hidden><div class="notice warn">WebGL is not available in this browser, so the 3D model cannot be shown. The rest of KITWRAP works normally.</div></div>
+    <div id="banner" class="banner" role="status" aria-live="polite"></div>
+
+    <div class="toolbar tl">
+      <div class="seg" id="prodSeg" role="group" aria-label="Product">
+        <button data-product="pendant" aria-pressed="true">Pendant</button>
+        <button data-product="wristband" aria-pressed="false">Wristband</button>
+      </div>
+      <div class="seg" id="colorSeg" role="group" aria-label="Colour">
+        <button class="swb" data-color="black" aria-label="Midnight Black" aria-pressed="true"><span class="sw" style="background:#15171c"></span></button>
+        <button class="swb" data-color="white" aria-label="Pearl White" aria-pressed="false"><span class="sw" style="background:#e6e8ec"></span></button>
+        <button class="swb" data-color="pink" aria-label="Blush Pink" aria-pressed="false"><span class="sw" style="background:#d9a7b4"></span></button>
+        <span class="colorname" id="colorName"></span>
+      </div>
+    </div>
+
+    <div class="toolbar tr">
+      <div class="seg" id="viewBtns" role="group" aria-label="Camera view">
+        <button data-view="front" title="Front (1)">Front</button>
+        <button data-view="side" title="Side (2)">Side</button>
+        <button data-view="top" title="Top (3)">Top</button>
+        <button data-view="back" title="Back (4)">Back</button>
+        <button data-view="iso" title="Three-quarter (5)">¾</button>
+      </div>
+      <div class="seg" role="group" aria-label="Display options">
+        <button id="tRotate" aria-pressed="false" title="Auto-rotate (R)">⟳</button>
+        <button id="tLabels" aria-pressed="true" title="Component labels">Labels</button>
+        <button id="tDims" aria-pressed="false" title="Dimensions">Dims</button>
+        <button id="btnShot" title="Save transparent PNG" aria-label="Save image">⤓</button>
+        <button id="btnFull" title="Fullscreen" aria-label="Fullscreen">⛶</button>
+        <button id="btnReset" title="Reset view" aria-label="Reset view">↺</button>
+      </div>
+    </div>
+
+    <div class="toolbar bc">
+      <div class="slider" id="explodeWrap" hidden><label for="explode">Explode</label><input id="explode" type="range" min="0" max="100" value="100"></div>
+      <div class="seg" id="modeSeg" role="group" aria-label="View mode">
+        <button data-mode="assembled" aria-pressed="true">Assembled</button>
+        <button data-mode="xray" aria-pressed="false">X-ray</button>
+        <button data-mode="exploded" aria-pressed="false">Exploded</button>
+        <button data-mode="cutaway" aria-pressed="false">Cutaway</button>
+      </div>
+    </div>
+    <div class="toolbar bl"><span class="chip" id="dimChip"></span></div>
+  </section>
+
+  <aside class="side" id="side" aria-label="Studio controls">
+    <div>
+      <span class="eyebrow">3D Studio</span>
+      <h1>Inside KITWRAP</h1>
+      <p class="muted" style="font-size:14px;margin:8px 0 0">A concept model built from the project’s CAD layout. Drag to rotate, scroll or pinch to zoom, right-drag to pan. Click a component to inspect it. Keys <span class="kbd">1</span>–<span class="kbd">5</span> switch views.</p>
+    </div>
+
+    <section class="card" aria-labelledby="compTitle">
+      <h2 id="compTitle">Components</h2>
+      <ul id="partList"></ul>
+      <div id="partCard" class="notice info" hidden><strong id="partTitle"></strong><div id="partBody" style="margin-top:4px"></div></div>
+    </section>
+
+    <section class="card" aria-labelledby="liveTitle">
+      <h2 id="liveTitle">Live scenarios</h2>
+      <div id="loginNote" class="notice warn" style="margin-bottom:12px;font-size:13px">Scenarios animate without an account. <a href="/app">Sign in</a> and add a Telegram contact to deliver real alerts.</div>
+      <button class="btn btn-primary btn-block" id="btBtn">Connect Bluetooth (virtual device)</button>
+      <p class="muted" id="btSt" style="font-size:13px;margin:8px 0 14px">Not connected</p>
+      <div class="metrics" style="margin-bottom:14px">
+        <div><div class="big" id="bpm">--</div><div class="muted" style="font-size:12px">bpm</div></div>
+        <div style="font-size:13px"><div class="muted" id="gps">GPS: not yet</div><div class="muted" id="tg" style="margin-top:4px">Telegram: —</div></div>
+      </div>
+      <div class="scen">
+        <button class="btn" id="aHR" disabled>Measure heart rate</button>
+        <button class="btn" id="aHigh" disabled>Heart rate 165</button>
+        <button class="btn" id="aFall" disabled>Fall</button>
+        <button class="btn" id="aGPS" disabled>Share GPS</button>
+        <button class="btn btn-danger wide" id="aSOS" disabled>Press SOS</button>
+      </div>
+      <p class="muted" id="hrNote" style="font-size:12px;margin:10px 0 0" hidden>Heart-rate scenarios need the wristband (MAX30102 sensor).</p>
+    </section>
+
+    <section class="card" aria-labelledby="logTitle"><h2 id="logTitle">Log</h2><pre id="log" aria-live="polite"></pre></section>
+    <p class="muted" style="font-size:12px;margin:0">Visual concept for presentation. Dimensions come from the prototype CAD; components are representative models, not a tested production design.</p>
+  </aside>
+</main>
+
+<script src="/vendor/supabase.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/site.js"></script>
+<script type="module" src="/assets/viewer.js"></script>
+</body>
+</html>
