@@ -1,5 +1,5 @@
 /*
-  SafeBand firmware - ESP32-C3 SuperMini
+  KITWRAP firmware - ESP32-C3 SuperMini
   Chức năng:
     - Nút SOS: bấm đúp trong 0.6s => gửi sự kiện SOS qua Bluetooth BLE
     - Cảm biến gia tốc MPU6050: phát hiện ngã (va mạnh rồi nằm yên)

@@ -1,0 +1,27 @@
+{
+  "name": "kitwrap",
+  "private": true,
+  "version": "1.0.0",
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0"
+  },
+  "description": "KITWRAP — ESP32-C3 emergency-assistance wearable: web dashboard, Telegram alerts and 3D product studio.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/106724238/KITWRAP_fixed.git"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "npm run build && node --env-file-if-exists=.env scripts/dev-server.mjs",
+    "start": "node --env-file-if-exists=.env scripts/dev-server.mjs",
+    "test": "node --test tests/",
+    "check:secrets": "node scripts/check-secrets.mjs"
+  }
+}

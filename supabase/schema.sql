@@ -55,6 +55,25 @@ create policy "Users read own alerts" on public.alerts
 -- No client-side insert/update/delete policies for alerts: alerts are created by
 -- authenticated server API routes after validating the user's access token.
 
--- Nếu đã tạo bảng từ trước, chạy thêm 2 dòng này:
--- alter table public.alerts drop constraint if exists alerts_alert_type_check;
--- alter table public.alerts add constraint alerts_alert_type_check check (alert_type in ('SOS','FALL','HR_HIGH','HR_LOW','HR_IRREGULAR','HR_REPORT','LOCATION'));
+-- ---------------------------------------------------------------------------
+-- Website contact form log (written only by the /api/contact server route).
+-- RLS is enabled with NO policies, so browsers (anon/authenticated) can neither
+-- read nor write it; only the service-role key used server-side can.
+-- ---------------------------------------------------------------------------
+create table if not exists public.contact_messages (
+  id uuid primary key default gen_random_uuid(),
+  reference text not null,
+  name text not null check (char_length(name) between 2 and 80),
+  contact text check (contact is null or char_length(contact) <= 120),
+  topic text not null default 'general',
+  message text not null check (char_length(message) between 10 and 2000),
+  ip_hash text not null,
+  fingerprint text not null,
+  status text not null check (status in ('sent','failed')),
+  error text,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists contact_messages_ip_idx on public.contact_messages(ip_hash, created_at desc);
+create index if not exists contact_messages_fp_idx on public.contact_messages(fingerprint, created_at desc);
+alter table public.contact_messages enable row level security;
