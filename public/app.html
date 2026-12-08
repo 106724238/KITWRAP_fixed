@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dashboard · KITWRAP</title>
+<meta name="description" content="KITWRAP dashboard — connect your wearable, manage emergency contacts and review alerts.">
+<meta name="theme-color" content="#07090d">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="/css/site.css">
+<style>
+.app{padding:28px 0 calc(56px + var(--safe-b))}
+.app-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.app-head h1{font-size:clamp(26px,3.4vw,34px)}
+.app-head p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.c4{grid-column:span 4}.c5{grid-column:span 5}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:1/-1}
+@media (max-width:1024px){.c4{grid-column:span 6}.c5,.c7,.c8{grid-column:1/-1}}
+@media (max-width:680px){.grid{gap:12px}.c4{grid-column:1/-1}.card{padding:18px}}
+.auth-wrap{max-width:460px;margin:clamp(20px,6vh,64px) auto}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--bg-2);border:1px solid var(--line);border-radius:14px;margin-bottom:20px}
+.tabs button{min-height:40px;border:0;border-radius:10px;background:transparent;color:var(--muted);font:600 14px var(--font);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--surface-3);color:var(--ink)}
+.linkish{background:none;border:0;color:var(--accent-2);font:inherit;font-size:13px;cursor:pointer;padding:6px 0}
+.bpm{font-size:clamp(56px,8vw,84px);font-weight:650;letter-spacing:-.06em;line-height:1;display:flex;align-items:baseline;gap:10px;margin:18px 0 8px}
+.bpm small{font-size:14px;letter-spacing:0;color:var(--muted);font-weight:550}
+.heart{width:14px;height:14px;color:var(--danger)}
+.beating .heart{animation:beat 1s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actions .btn{min-height:52px}
+.actions .wide{grid-column:1/-1}
+.contact-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;gap:8px;margin-bottom:8px;align-items:start}
+.contact-row .input{padding:11px 12px}
+.icon-btn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--muted);cursor:pointer;display:grid;place-items:center}
+.icon-btn:hover{color:var(--ink)}
+@media (max-width:420px){.contact-row{grid-template-columns:minmax(0,1fr) 44px}.contact-row .cid{grid-column:1/2}}
+.history{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;max-height:360px;overflow:auto}
+.history li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);font-size:14px}
+.history .t{font-weight:600}
+.history .m{color:var(--muted);font-size:12px}
+.log{font:12px/1.8 var(--mono);color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;max-height:220px;overflow:auto;white-space:pre-wrap;word-break:break-word;margin:0}
+.overlay{position:fixed;inset:0;z-index:60;background:rgba(10,4,6,.94);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 24px calc(24px + var(--safe-b))}
+.overlay.show{display:flex}
+.overlay .reason{font-size:clamp(20px,4vw,28px);font-weight:650;color:#fecaca}
+.overlay .count{font-size:clamp(96px,22vw,160px);font-weight:700;letter-spacing:-.06em;line-height:1;margin:12px 0}
+.overlay p{color:#f5d0d0;max-width:420px}
+.overlay .btn{min-width:220px;margin-top:18px}
+.sentbar{position:sticky;top:76px;z-index:30;margin-bottom:16px}
+.sentbar .notice{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.compat{margin-top:14px;font-size:13px}
+.compat details{margin-top:8px}
+.compat summary{cursor:pointer;color:var(--accent-2)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="KITWRAP home">
+      <svg viewBox="0 0 128 128" aria-hidden="true"><path d="M64 14 102 28v29c0 26-16 46-38 57C42 103 26 83 26 57V28Z" fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/><path d="M64 82 46 64.8a11.5 11.5 0 0 1 16.2-16.3L64 50.3l1.8-1.8A11.5 11.5 0 0 1 82 64.8Z" fill="none" stroke="#4c8dff" stroke-width="7" stroke-linejoin="round"/></svg>
+      KITWRAP
+    </a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/">Overview</a>
+      <a href="/demo">3D Studio</a>
+      <a href="/app" aria-current="page">Dashboard</a>
+      <a href="/#contact">Contact</a>
+      <button class="btn btn-sm" id="btnLogout" hidden>Sign out</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="app">
+  <div class="wrap">
+
+    <!-- ========== Signed-out view ========== -->
+    <section id="authView" class="auth-wrap" aria-labelledby="authTitle">
+      <div class="card">
+        <h1 id="authTitle" style="font-size:24px;margin-bottom:6px">Your KITWRAP account</h1>
+        <p class="muted" style="font-size:14px">Sign in to manage emergency contacts, connect your wearable and review alerts.</p>
+        <div id="authNotice" class="notice" role="status" aria-live="polite" hidden></div>
+        <div class="tabs" role="tablist" id="authTabs" style="margin-top:16px">
+          <button role="tab" aria-selected="true" data-mode="signin">Sign in</button>
+          <button role="tab" aria-selected="false" data-mode="signup">Create account</button>
+        </div>
+        <form id="authForm" novalidate>
+          <div class="field"><label for="authEmail">Email</label><input class="input" id="authEmail" type="email" autocomplete="email" required inputmode="email"></div>
+          <div class="field" id="pwField"><label for="authPassword">Password</label><input class="input" id="authPassword" type="password" autocomplete="current-password" minlength="8" required><span class="hint" id="pwHint" hidden>At least 8 characters.</span></div>
+          <button class="btn btn-primary btn-block btn-lg" id="authSubmit" type="submit" disabled>Sign in</button>
+          <div style="display:flex;justify-content:space-between;gap:12px;margin-top:8px;flex-wrap:wrap">
+            <button type="button" class="linkish" id="btnForgot">Forgot password?</button>
+          </div>
+        </form>
+        <form id="resetForm" novalidate hidden>
+          <div class="field"><label for="newPassword">New password</label><input class="input" id="newPassword" type="password" autocomplete="new-password" minlength="8" required></div>
+          <button class="btn btn-primary btn-block btn-lg" type="submit">Save new password</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ========== Signed-in view ========== -->
+    <section id="dashView" hidden aria-labelledby="dashTitle">
+      <div class="app-head">
+        <div>
+          <span class="eyebrow">Dashboard</span>
+          <h1 id="dashTitle">Hello<span id="helloName"></span></h1>
+          <p id="whoami"></p>
+        </div>
+        <a class="btn" href="/demo">Open 3D Studio →</a>
+      </div>
+
+      <div id="sentbar" class="sentbar" hidden>
+        <div class="notice warn" role="status" aria-live="assertive">
+          <span id="sentmsg"></span>
+          <button class="btn btn-sm" id="btnWrong">False alarm — I’m safe</button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <article class="card c4" aria-labelledby="devTitle">
+          <div class="card-head"><h2 id="devTitle">Wearable</h2><span id="conn" class="pill">Not connected</span></div>
+          <p class="muted" style="font-size:14px;margin:0 0 14px">Pair the ESP32-C3 wearable over Bluetooth Low Energy.</p>
+          <button class="btn btn-primary btn-block" id="btnConnect">Connect via Bluetooth</button>
+          <div id="compat" class="compat" hidden></div>
+        </article>
+
+        <article class="card c4" aria-labelledby="hrTitle">
+          <div class="card-head"><h2 id="hrTitle">Heart rate</h2><span class="pill plain" id="hrSource">No data</span></div>
+          <div class="bpm" id="bpmWrap"><span id="bpm">--</span><small>bpm</small><svg class="heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21 3.5 12.7A5.3 5.3 0 0 1 12 6.1a5.3 5.3 0 0 1 8.5 6.6Z"/></svg></div>
+          <p class="muted" id="hrinfo" style="font-size:13px;margin:0">Waiting for the first measurement.</p>
+        </article>
+
+        <article class="card c4" aria-labelledby="actTitle">
+          <div class="card-head"><h2 id="actTitle">Test scenarios</h2><span class="pill plain">No wearable needed</span></div>
+          <div class="actions">
+            <button class="btn btn-danger wide" id="dSOS">SOS alert</button>
+            <button class="btn" id="dFall">Simulate fall</button>
+            <button class="btn" id="dHR">Heart rate 160</button>
+          </div>
+          <p class="muted" style="font-size:12px;margin:12px 0 0">Fall and heart-rate events start a 30-second countdown before contacts are notified.</p>
+        </article>
+
+        <article class="card c7" aria-labelledby="profTitle">
+          <div class="card-head"><h2 id="profTitle">Profile &amp; emergency contacts</h2><span class="pill plain" id="contactCount">0 / 5</span></div>
+          <form id="profileForm" novalidate>
+            <div class="field"><label for="uname">Your name (shown in alerts)</label><input class="input" id="uname" maxlength="60" autocomplete="name"></div>
+            <div class="field" style="margin-bottom:6px"><label>Contacts</label><span class="hint">Each contact must open your Telegram bot and press <b>Start</b> once. Their numeric chat ID is shown by <span class="mono">@userinfobot</span>; group IDs start with “-”.</span></div>
+            <div id="contacts"></div>
+            <button type="button" class="btn btn-sm btn-ghost" id="btnAdd">+ Add contact</button>
+            <div id="profileNotice" class="notice" role="status" aria-live="polite" hidden style="margin-top:14px"></div>
+            <div class="row" style="margin-top:16px">
+              <button class="btn btn-primary" id="btnSave" type="submit">Save</button>
+              <button class="btn" id="btnTest" type="button">Send test message</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="card c5" aria-labelledby="histTitle">
+          <div class="card-head"><h2 id="histTitle">Alert history</h2><button class="btn btn-sm" id="btnRefresh">Refresh</button></div>
+          <ul class="history" id="history"><li class="muted">No alerts yet.</li></ul>
+        </article>
+
+        <article class="card c12" aria-labelledby="logTitle">
+          <div class="card-head"><h2 id="logTitle">Activity log</h2><button class="btn btn-sm btn-ghost" id="btnClear">Clear</button></div>
+          <pre class="log" id="log" aria-live="polite"></pre>
+        </article>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="overlay" id="overlay" role="alertdialog" aria-modal="true" aria-labelledby="reason" aria-describedby="overlayText">
+  <div class="reason" id="reason"></div>
+  <div class="count" id="count">30</div>
+  <p id="overlayText">Tap the button if you are okay. Otherwise your emergency contacts will be notified with your location.</p>
+  <button class="btn btn-light btn-lg" id="btnOk">I’m okay — cancel</button>
+</div>
+
+<footer class="site-footer"><div class="wrap"><span>© <span data-year></span> KITWRAP · Concept prototype, not a certified medical device.</span><nav><a href="/">Overview</a><a href="/demo">3D Studio</a><a href="/#contact">Contact</a></nav></div></footer>
+
+<script src="/vendor/supabase.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/site.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "KITWRAP",
+  "short_name": "KITWRAP",
+  "description": "Emergency-assistance wearable companion: contacts, alerts and 3D product studio.",
+  "start_url": "/app",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#07090d",
+  "theme_color": "#07090d",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
