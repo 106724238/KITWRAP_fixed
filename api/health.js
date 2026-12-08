@@ -6,6 +6,7 @@
  */
 const { handler, allow, send } = require('../lib/http');
 const { getAdmin, isConfigured } = require('../lib/supabase');
+const { call, hasToken } = require('../lib/telegram');
 
 module.exports = handler(async (req, res) => {
   if (!allow(req, res, ['GET'])) return;
@@ -17,6 +18,16 @@ module.exports = handler(async (req, res) => {
     database = error ? 'error' : 'ok';
     // Only the error code / short reason (never a value) to make misconfiguration diagnosable.
     if (error) databaseError = String(error.code || error.message || error.status || 'unknown').slice(0, 80);
+  }
+  // Ask Telegram who the bot is (public info only) so a wrong token is obvious.
+  let telegram = 'not_configured';
+  if (hasToken()) {
+    try {
+      const me = await call('getMe', {});
+      telegram = me && me.username ? `ok (@${me.username})` : 'ok';
+    } catch (err) {
+      telegram = err && (err.status === 404 || err.status === 401) ? 'invalid_token' : `error (${String(err && err.message || '').slice(0, 60)})`;
+    }
   }
   send(res, 200, {
     ok: true,
@@ -30,6 +41,7 @@ module.exports = handler(async (req, res) => {
       telegramChatId: env('TELEGRAM_CHAT_ID'),
     },
     database,
+    telegram,
     ...(databaseError ? { databaseError } : {}),
   });
 });
