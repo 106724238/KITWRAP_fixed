@@ -23,3 +23,12 @@ create table if not exists public.contact_messages (
 create index if not exists contact_messages_ip_idx on public.contact_messages(ip_hash, created_at desc);
 create index if not exists contact_messages_fp_idx on public.contact_messages(fingerprint, created_at desc);
 alter table public.contact_messages enable row level security;
+
+-- 3. Table privileges. Newer Supabase projects no longer grant Data API access
+--    to tables automatically (symptom: error 42501 "permission denied for table").
+--    The API uses the service role; signed-in users are still limited by RLS.
+--    The anon role gets nothing: the browser never queries tables directly.
+grant usage on schema public to service_role, authenticated;
+grant select, insert, update, delete on public.profiles, public.emergency_contacts, public.alerts, public.contact_messages to service_role;
+grant select, insert, update, delete on public.profiles, public.emergency_contacts to authenticated;
+grant select on public.alerts to authenticated;

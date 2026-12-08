@@ -11,9 +11,12 @@ module.exports = handler(async (req, res) => {
   if (!allow(req, res, ['GET'])) return;
   const env = (k) => Boolean(process.env[k]);
   let database = 'not_configured';
+  let databaseError;
   if (isConfigured()) {
-    const { error } = await getAdmin().from('profiles').select('id', { count: 'exact', head: true });
+    const { error } = await getAdmin().from('profiles').select('id').limit(1);
     database = error ? 'error' : 'ok';
+    // Only the error code / short reason (never a value) to make misconfiguration diagnosable.
+    if (error) databaseError = String(error.code || error.message || error.status || 'unknown').slice(0, 80);
   }
   send(res, 200, {
     ok: true,
@@ -27,5 +30,6 @@ module.exports = handler(async (req, res) => {
       telegramChatId: env('TELEGRAM_CHAT_ID'),
     },
     database,
+    ...(databaseError ? { databaseError } : {}),
   });
 });
