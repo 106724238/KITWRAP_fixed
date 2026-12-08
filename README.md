@@ -198,7 +198,7 @@ All responses are JSON. Errors have the shape `{ ok: false, error: "<human messa
 
 | Method & path | Auth | Body / response |
 |---|---|---|
-| `GET /api/health` | — | `{ ok, config: { supabaseUrl: bool, …, telegramChatId: bool }, database: "ok" \| "error" \| "not_configured" }` |
+| `GET /api/health` | — | `{ ok, config: { supabaseUrl: bool, …, telegramChatId: bool }, database: "ok" \| "error" \| "not_configured", databaseError?: code, telegram: "ok (@bot)" \| "invalid_token" \| "not_configured" }` |
 | `GET /api/config` | — | `{ supabaseUrl, supabaseAnonKey }` or `503 AUTH_NOT_CONFIGURED` |
 | `POST /api/contact` | — | `{ name, contact?, topic?, message, website (honeypot), elapsedMs }` → `{ ok, reference, sentAt }` |
 | `GET /api/profile` | ✓ | → `{ email, name, contacts: [{ id, name, chatId }] }` |

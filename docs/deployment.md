@@ -39,7 +39,9 @@
 
 Run these against the production URL:
 
-1. `GET /api/health`: every `config` value is `true` and `database` is `"ok"`.
+1. `GET /api/health`: every `config` value is `true`, `database` is `"ok"` and `telegram` shows `"ok (@your_bot)"`.
+   - `databaseError: "42501"` means the table grants are missing: run the migration in `supabase/migrations/`.
+   - `telegram: "invalid_token"` means Telegram rejected the token: copy it again from @BotFather (`/mybots` → bot → API Token).
 2. Refresh `/app` and `/demo`: both load, with no 404. `/does-not-exist` shows the custom 404 page.
 3. Contact form on `/`: the success notice shows a reference, and the message arrives in Telegram.
 4. `/app`: create an account, confirm the email and sign in. Reload the page and confirm the session persists.
