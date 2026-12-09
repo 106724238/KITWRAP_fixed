@@ -20,3 +20,6 @@ npm-debug.log*
 .vscode/
 coverage/
 .claude/
+
+# Local AI-assistant instructions (not part of the project)
+CLAUDE.md
