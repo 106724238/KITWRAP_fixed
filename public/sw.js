@@ -1,7 +1,7 @@
 /* KITWRAP service worker: offline shell. HTML is network-first (always fresh when online);
    static assets are stale-while-revalidate. API calls are never cached. */
-const CACHE = 'kitwrap-v2';
-const SHELL = ['/', '/app', '/demo', '/css/site.css', '/js/site.js', '/js/auth.js', '/js/app.js', '/js/contact.js', '/icon.svg', '/manifest.webmanifest'];
+const CACHE = 'kitwrap-v3';
+const SHELL = ['/', '/app', '/demo', '/css/site.css', '/js/site.js', '/js/auth.js', '/js/app.js', '/js/siren.js', '/js/contact.js', '/icon.svg', '/manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

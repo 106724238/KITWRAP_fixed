@@ -348,7 +348,7 @@
     var dv = ev.target.value;
     if (dv.byteLength < 4) return;
     var bpm = dv.getUint8(0), event = dv.getUint8(1), irr = dv.getUint8(2), active = dv.getUint8(3);
-    if (event === 1) { log('Wearable: SOS button.'); sendAlert('SOS'); return; }
+    if (event === 1) { sos('Wearable SOS button'); return; }
     if (event === 2) { log('Wearable: fall detected.'); startCountdown('FALL'); return; }
     lastBpm = bpm;
     showBpm(bpm, 'Wearable', bpm
@@ -362,13 +362,21 @@
   $('btnOk').onclick = cancelCountdown;
   $('overlay').addEventListener('keydown', function (e) { if (e.key === 'Tab') { e.preventDefault(); $('btnOk').focus(); } });
   $('btnWrong').onclick = async function () {
+    if (window.KitSiren) KitSiren.stop();
     $('sentbar').hidden = true;
     try {
       var r = await KitAuth.api('/api/cancel', { method: 'POST' });
       log(r.demo ? 'False alarm recorded (demo mode).' : 'False-alarm notice sent to ' + r.sent + ' contact(s).');
     } catch (e) { log('Could not send false-alarm notice: ' + e.message); }
   };
-  $('dSOS').onclick = function () { sendAlert('SOS'); };
+  // SOS: sound the siren straight away (the tap unlocks audio), then send.
+  var SIREN_S = 20;
+  function sos(source) {
+    if (window.KitSiren) KitSiren.start(SIREN_S);
+    log((source || 'SOS button') + ' - siren on.');
+    sendAlert('SOS');
+  }
+  $('dSOS').onclick = function () { sos('SOS button'); };
   $('dFall').onclick = function () { startCountdown('FALL'); };
   $('dHR').onclick = function () { lastBpm = 160; showBpm(160, 'Simulated', 'Simulated reading at ' + new Date().toLocaleTimeString()); startCountdown('HR_HIGH'); };
 

@@ -648,6 +648,7 @@ $('aHigh').onclick = async () => {
 };
 $('aSOS').onclick = async () => {
   lock(true); P.sosKey.userData.x0 = P.sosKey.userData.x0 ?? P.sosKey.position.x; S.sos = 2.2;
+  window.KitSiren?.start(8); // loud siren (stops after 8 s or via the Stop siren button)
   log('SOS key double-pressed'); banner('SOS', 'bad'); await sleep(500); await send('SOS'); await sleep(1400); lock(false);
 };
 $('aGPS').onclick = async () => {
